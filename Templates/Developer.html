@@ -1,207 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Developer - Health Care Assistant</title>
-  <link rel="icon" href="https://static.vecteezy.com/system/resources/previews/017/177/954/non_2x/round-medical-cross-symbol-on-transparent-background-free-png.png">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Developer - Health Care Assistant</title>
+    <link rel="icon"
+          href="https://static.vecteezy.com/system/resources/previews/017/177/954/non_2x/round-medical-cross-symbol-on-transparent-background-free-png.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
 
-  <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(135deg, #f0f8ff, #e6f0ff);
-      background-attachment: fixed;
-    }
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f0f8ff, #e6f0ff);
+            background-attachment: fixed;
+        }
 
-    /* Navbar */
-    .navbar {
-      backdrop-filter: blur(12px);
-      background: rgba(13, 110, 253, 0.9) !important;
-    }
+        /* Navbar */
+        .navbar {
+            backdrop-filter: blur(12px);
+            background: rgba(13, 110, 253, 0.9) !important;
+        }
 
-    /* Hero section */
-    .hero {
-      background: linear-gradient(135deg, #0d6efd, #5ba9ff);
-      color: #fff;
-      text-align: center;
-      padding: 70px 20px 120px;
-      border-radius: 0 0 70px 70px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    }
-    .hero img {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      border: 6px solid #fff;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-      margin-bottom: 20px;
-      background: #fff;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-    }
-    .hero img:hover {
-      transform: scale(1.07);
-      box-shadow: 0 10px 30px rgba(13,110,253,0.6);
-    }
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, #0d6efd, #5ba9ff);
+            color: #fff;
+            text-align: center;
+            padding: 70px 20px 120px;
+            border-radius: 0 0 70px 70px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
 
-    /* Glassmorphism section cards */
-    .section-card {
-      background: rgba(255, 255, 255, 0.8);
-      border-radius: 20px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-      backdrop-filter: blur(10px);
-      padding: 35px;
-      margin-top: -60px;
-      margin-bottom: 30px;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .section-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-    }
-    .section-title {
-      background: linear-gradient(90deg, #0d6efd, #5ba9ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-weight: 700;
-      font-size: 1.4rem;
-      margin-bottom: 18px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
+        .hero img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            margin-bottom: 20px;
+            background: #fff;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
 
-    /* Timeline */
-    .timeline {
-      border-left: 3px solid #0d6efd;
-      padding-left: 20px;
-      position: relative;
-    }
-    .timeline-item {
-      margin-bottom: 20px;
-      position: relative;
-      padding-left: 10px;
-      transition: transform 0.3s ease;
-    }
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -12px;
-      top: 5px;
-      width: 14px;
-      height: 14px;
-      background: #0d6efd;
-      border-radius: 50%;
-      box-shadow: 0 0 8px rgba(13,110,253,0.6);
-    }
-    .timeline-item:hover {
-      transform: translateX(5px);
-    }
+        .hero img:hover {
+            transform: scale(1.07);
+            box-shadow: 0 10px 30px rgba(13, 110, 253, 0.6);
+        }
 
-    /* Social links */
-    .social-links a {
-      margin: 0 14px;
-      font-size: 1.9rem;
-      color: #0d6efd;
-      transition: transform 0.3s, color 0.3s, text-shadow 0.3s;
-    }
-    .social-links a:hover {
-      color: #0056b3;
-      transform: scale(1.2);
-      text-shadow: 0 0 10px rgba(13,110,253,0.6);
-    }
+        /* Glassmorphism section cards */
+        .section-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            margin-top: -60px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
 
-    /* Blockquote */
-    blockquote {
-      font-size: 1.2rem;
-      font-style: italic;
-      color: #444;
-      border-left: 4px solid #0d6efd;
-      padding-left: 15px;
-    }
-  </style>
+        .section-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title {
+            background: linear-gradient(90deg, #0d6efd, #5ba9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Timeline */
+        .timeline {
+            border-left: 3px solid #0d6efd;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -12px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            background: #0d6efd;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(13, 110, 253, 0.6);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+        }
+
+        /* Social links */
+        .social-links a {
+            margin: 0 14px;
+            font-size: 1.9rem;
+            color: #0d6efd;
+            transition: transform 0.3s, color 0.3s, text-shadow 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #0056b3;
+            transform: scale(1.2);
+            text-shadow: 0 0 10px rgba(13, 110, 253, 0.6);
+        }
+
+        /* Blockquote */
+        blockquote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #444;
+            border-left: 4px solid #0d6efd;
+            padding-left: 15px;
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark shadow">
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
     <div class="container-fluid">
-      <a class="navbar-brand fw-bold" href="/">Health Care Center</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
-          <li class="nav-item"><a class="nav-link active" href="/developer">Developer</a></li>
-          <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
-        </ul>
-      </div>
+        <a class="navbar-brand fw-bold" href="/">Health Care Center</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/developer">Developer</a></li>
+                <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+            </ul>
+        </div>
     </div>
-  </nav>
+</nav>
 
-  <!-- Hero Section -->
-  <section class="hero">
+<!-- Hero Section -->
+<section class="hero">
     <img src="static/lucky_kumari_pfp.png" alt="Lucky Kumari profile picture">
     <h2 class="fw-bold display-6">Lucky Kumari</h2>
     <h5 class="fw-light">Developer • IIT Patna</h5>
-  </section>
+</section>
 
-  <!-- About Section -->
-  <div class="container">
+<!-- About Section -->
+<div class="container">
     <div class="section-card">
-      <h5 class="section-title">About Me</h5>
-      <p class="lead">
-        I am <b>Lucky Kumari</b>, developer and maintainer of the <b>Medical Recommendation System</b> project.
-        Currently pursuing my studies at <b>IIT Patna</b>, I am passionate about
-        <b>AI, ML, and Data-Driven Healthcare Solutions</b>.
-      </p>
+        <h5 class="section-title">About Me</h5>
+        <p class="lead">
+            I am <b>Lucky Kumari</b>, developer and maintainer of the <b>Medical Recommendation System</b> project.
+            Currently pursuing my studies at <b>IIT Patna</b>, I am passionate about
+            <b>AI, ML, and Data-Driven Healthcare Solutions</b>.
+        </p>
     </div>
 
     <!-- Areas of Interest -->
     <div class="section-card">
-      <h5 class="section-title">Areas of Interest</h5>
-      <ul class="list-unstyled fs-5">
-        <li>🤖 Artificial Intelligence & Machine Learning</li>
-        <li>🏥 Healthcare Technology & Innovation</li>
-        <li>📊 Data Science & Analytics</li>
-        <li>🌐 Open Source & Community Development</li>
-      </ul>
+        <h5 class="section-title">Areas of Interest</h5>
+        <ul class="list-unstyled fs-5">
+            <li>🤖 Artificial Intelligence & Machine Learning</li>
+            <li>🏥 Healthcare Technology & Innovation</li>
+            <li>📊 Data Science & Analytics</li>
+            <li>🌐 Open Source & Community Development</li>
+        </ul>
     </div>
 
     <!-- Mission -->
     <div class="section-card">
-      <div class="alert alert-primary mb-0 shadow-sm" role="alert">
-        <strong>Mission:</strong> To build intelligent healthcare systems that improve accessibility, efficiency, and impact.
-      </div>
+        <div class="alert alert-primary mb-0 shadow-sm" role="alert">
+            <strong>Mission:</strong> To build intelligent healthcare systems that improve accessibility, efficiency,
+            and impact.
+        </div>
     </div>
 
     <!-- Journey -->
     <div class="section-card">
-      <h5 class="section-title">Journey</h5>
-      <div class="timeline">
-        <div class="timeline-item"><b>2023–Present:</b> Student at IIT Patna</div>
-        <div class="timeline-item"><b>2024:</b> Initiated development of the Medical Recommendation System</div>
-        <div class="timeline-item"><b>Future:</b> Aspiring to create scalable AI-powered healthcare platforms</div>
-      </div>
+        <h5 class="section-title">Journey</h5>
+        <div class="timeline">
+            <div class="timeline-item"><b>2023–Present:</b> Student at IIT Patna</div>
+            <div class="timeline-item"><b>2024:</b> Initiated development of the Medical Recommendation System</div>
+            <div class="timeline-item"><b>Future:</b> Aspiring to create scalable AI-powered healthcare platforms</div>
+        </div>
     </div>
 
     <!-- Quote + Social -->
     <div class="section-card text-center">
-      <blockquote class="blockquote">
-        "Technology should serve humanity, and healthcare is the best place to start."
-      </blockquote>
-      <div class="social-links mt-4">
-        <a href="https://github.com/Lucky920487" target="_blank"><i class="bi bi-github"></i></a>
-        <a href="https://linkedin.com/in/lucky-kumari-9015782b9" target="_blank"><i class="bi bi-linkedin"></i></a>
-        <a href="mailto:lluucckkyykumari@gmail.com"><i class="bi bi-envelope"></i></a>
-      </div>
+        <blockquote class="blockquote">
+            "Technology should serve humanity, and healthcare is the best place to start."
+        </blockquote>
+        <div class="social-links mt-4">
+            <a href="https://github.com/Lucky920487" target="_blank"><i class="bi bi-github"></i></a>
+            <a href="https://linkedin.com/in/lucky-kumari-9015782b9" target="_blank"><i class="bi bi-linkedin"></i></a>
+            <a href="mailto:lluucckkyykumari@gmail.com"><i class="bi bi-envelope"></i></a>
+        </div>
     </div>
-  </div>
+</div>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="footer-container">
+    <div class="container">
+        <div class="footer__section col-md-7">
+            <h3 class="fs-3">Health Care Center
+                <img class="footer__img"
+                     src="{{url_for('static', filename='img (1).png')}}"
+                     alt="">
+            </h3>
+            <p class="fs-6">Our platform leverages AI and machine learning to provide instant, personalized health
+                recommendations based on your symptoms. We combine medical expertise, data science, and user-friendly
+                design to empower you to
+                make informed health decisions.</p>
+        </div>
+        <div class="footer__section col-md-2">
+            <h3 class="fs-3">Quick Links</h3>
+            <ul>
+                <a href="/" class="footer__links">
+                    <li>Home</li>
+                </a>
+                <a href="/about" class="footer__links">
+                    <li>About</li>
+                </a>
+                <a href="/contact" class="footer__links">
+                    <li>Contact</li>
+                </a>
+                <a href="/developer" class="footer__links">
+                    <li>Developer</li>
+                </a>
+                <a href="/blog" class="footer__links">
+                    <li>Blog</li>
+                </a>
+            </ul>
+        </div>
+
+        <div class="footer__section col-md-2">
+            <div class="d-flex-column align-items-center">
+                <div class="flex-row d-flex justify-content-between p-2">
+                    <a href="https://github.com/Lucky920487" target="_blank" class="footer__link"><i
+                            class="bi bi-github fs-3"></i></a>
+                    <a href="https://x.com/Lucky98646757" target="_blank" class="footer__link"><i
+                            class="bi bi-twitter-x fs-3"></i></a>
+                </div>
+                <div class="flex-row d-flex justify-content-between p-2">
+                    <a href="https://youtube.com/@lucky_kumari005?si=uTGZ1SU6DnSyX-gt" target="_blank"
+                       class="footer__link"><i class="bi bi-youtube fs-3"></i></a>
+                    <a href="https://www.linkedin.com/in/lucky-kumari-9015782b9?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                       target="_blank" class="footer__link"><i class="bi bi-linkedin fs-3"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer__section footer__copyright text-center">
+        <i class="bi bi-c-circle"></i><span> 2025 Health Care Center. All rights reserved.</span>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

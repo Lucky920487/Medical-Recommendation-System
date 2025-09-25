@@ -1,125 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-      background: url('https://wallpaperaccess.com/full/5301521.jpg') no-repeat center center fixed;
-      background-size: cover;
-      font-family: Arial, sans-serif;
-    }
-    .overlay {
-      background-color: rgba(0,0,0,0.6);
-      min-height: 100vh;
-      padding-top: 80px;
-      padding-bottom: 40px;
-    }
-    .card-custom {
-      border-radius: 16px;
-      box-shadow: 0px 8px 20px rgba(0,0,0,0.25);
-    }
-    .contact-form input, .contact-form textarea {
-      border-radius: 8px;
-      border: 1px solid #ccc;
-    }
-    /* Toast */
-    #toast {
-      visibility: hidden;
-      min-width: 250px;
-      margin-left: -125px;
-      background-color: #333;
-      color: #fff;
-      text-align: center;
-      border-radius: 6px;
-      padding: 16px;
-      position: fixed;
-      z-index: 1;
-      left: 50%;
-      bottom: 30px;
-      font-size: 17px;
-    }
-    #toast.show {
-      visibility: visible;
-      animation: fadein 0.5s, fadeout 0.5s 2.5s;
-    }
-    @keyframes fadein {
-      from {bottom: 0; opacity: 0;} 
-      to {bottom: 30px; opacity: 1;}
-    }
-    @keyframes fadeout {
-      from {bottom: 30px; opacity: 1;} 
-      to {bottom: 0; opacity: 0;}
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css"
+          integrity="sha512-t7Few9xlddEmgd3oKZQahkNI4dS6l80+eGEzFQiqtyVYdvcSG2D3Iub77R20BdotfRPA9caaRkg1tyaJiPmO0g=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+    <style>
+        body {
+            background: url('https://wallpaperaccess.com/full/5301521.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+            min-height: 100vh;
+            padding-top: 80px;
+            padding-bottom: 40px;
+        }
+
+        .card-custom {
+            border-radius: 16px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .contact-form input, .contact-form textarea {
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        /* Toast */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            margin-left: -125px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            font-size: 17px;
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from {
+                bottom: 0;
+                opacity: 0;
+            }
+            to {
+                bottom: 30px;
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeout {
+            from {
+                bottom: 30px;
+                opacity: 1;
+            }
+            to {
+                bottom: 0;
+                opacity: 0;
+            }
+        }
+    </style>
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #0542a7;">
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #0542a7;">
     <div class="container-fluid">
-      <div class="logo">
-        <img class="myimg" src="{{url_for('static', filename='img (1).png')}}" alt="" style="width:40px; height:40px; border-radius:20px;">
-      </div>
-      <a class="navbar-brand ms-2" href="#">Health Care Center</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="/index">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
-          <li class="nav-item"><a class="nav-link active" href="/contact">Contact</a></li>
-          <li class="nav-item"><a class="nav-link" href="/developer">Developer</a></li>
-          <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
-        </ul>
-        <form class="d-flex">
-          <input class="form-control me-2" type="search" placeholder="Search">
-          <button class="btn btn-outline-light" type="submit">Search</button>
-        </form>
-      </div>
-    </div>
-  </nav>
-
-  <div class="overlay">
-    <div class="container">
-      <h1 class="text-center text-white mb-4">Contact Us</h1>
-      <div class="card card-custom bg-white p-4">
-        <div class="row">
-          <!-- Contact Info -->
-          <div class="col-md-6 mb-4 mb-md-0">
-            <h2 class="fw-bold">We’d love to hear from you!</h2>
-            <p class="text-muted">Our support team is here to assist you with inquiries, feedback, or technical issues.</p>
-            <p><strong>Email:</strong> healthcare@gmail.com</p>
-            <p><strong>Phone:</strong> +91 1234567890</p>
-          </div>
-          <!-- Contact Form -->
-          <div class="col-md-6 contact-form">
-            <h3 class="fw-semibold mb-3">Send us a Message</h3>
-            <form onsubmit="showToast(event)">
-              <input type="text" class="form-control mb-3" placeholder="Your Name" required>
-              <input type="email" class="form-control mb-3" placeholder="Your Email" required>
-              <textarea rows="5" class="form-control mb-3" placeholder="Your Message" required></textarea>
-              <button type="submit" class="btn btn-primary w-100">Send Message</button>
-            </form>
-          </div>
+        <div class="logo">
+            <img class="myimg" src="{{url_for('static', filename='img (1).png')}}" alt=""
+                 style="width:40px; height:40px; border-radius:20px;">
         </div>
-      </div>
+        <a class="navbar-brand ms-2" href="#">Health Care Center</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="/index">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="/developer">Developer</a></li>
+                <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+            </ul>
+            <form class="d-flex">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="btn btn-outline-light" type="submit">Search</button>
+            </form>
+        </div>
     </div>
-  </div>
+</nav>
 
-  <!-- Toast -->
-  <div id="toast">✅ Your message has been sent!</div>
+<div class="overlay">
+    <div class="container">
+        <h1 class="text-center text-white mb-4">Contact Us</h1>
+        <div class="card card-custom bg-white p-4">
+            <div class="row">
+                <!-- Contact Info -->
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h2 class="fw-bold">We’d love to hear from you!</h2>
+                    <p class="text-muted">Our support team is here to assist you with inquiries, feedback, or technical
+                        issues.</p>
+                    <p><strong>Email:</strong> healthcare@gmail.com</p>
+                    <p><strong>Phone:</strong> +91 1234567890</p>
+                </div>
+                <!-- Contact Form -->
+                <div class="col-md-6 contact-form">
+                    <h3 class="fw-semibold mb-3">Send us a Message</h3>
+                    <form onsubmit="showToast(event)">
+                        <input type="text" class="form-control mb-3" placeholder="Your Name" required>
+                        <input type="email" class="form-control mb-3" placeholder="Your Email" required>
+                        <textarea rows="5" class="form-control mb-3" placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-  <script>
+<footer class="footer-container">
+    <div class="container">
+        <div class="footer__section col-md-7">
+            <h3 class="fs-3">Health Care Center
+                <img class="footer__img"
+                     src="{{url_for('static', filename='img (1).png')}}"
+                     alt="">
+            </h3>
+            <p class="fs-6">Our platform leverages AI and machine learning to provide instant, personalized health
+                recommendations based on your symptoms. We combine medical expertise, data science, and user-friendly
+                design to empower you to
+                make informed health decisions.</p>
+        </div>
+        <div class="footer__section col-md-2">
+            <h3 class="fs-3">Quick Links</h3>
+            <ul>
+                <a href="/" class="footer__links">
+                    <li>Home</li>
+                </a>
+                <a href="/about" class="footer__links">
+                    <li>About</li>
+                </a>
+                <a href="/contact" class="footer__links">
+                    <li>Contact</li>
+                </a>
+                <a href="/developer" class="footer__links">
+                    <li>Developer</li>
+                </a>
+                <a href="/blog" class="footer__links">
+                    <li>Blog</li>
+                </a>
+            </ul>
+        </div>
+
+        <div class="footer__section col-md-2">
+            <div class="d-flex-column align-items-center">
+                <div class="flex-row d-flex justify-content-between p-2">
+                    <a href="https://github.com/Lucky920487" target="_blank" class="footer__link"><i
+                            class="bi bi-github fs-3"></i></a>
+                    <a href="https://x.com/Lucky98646757" target="_blank" class="footer__link"><i
+                            class="bi bi-twitter-x fs-3"></i></a>
+                </div>
+                <div class="flex-row d-flex justify-content-between p-2">
+                    <a href="https://youtube.com/@lucky_kumari005?si=uTGZ1SU6DnSyX-gt" target="_blank"
+                       class="footer__link"><i class="bi bi-youtube fs-3"></i></a>
+                    <a href="https://www.linkedin.com/in/lucky-kumari-9015782b9?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                       target="_blank" class="footer__link"><i class="bi bi-linkedin fs-3"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer__section footer__copyright text-center">
+        <i class="bi bi-c-circle"></i><span> 2025 Health Care Center. All rights reserved.</span>
+    </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast">✅ Your message has been sent!</div>
+
+<script>
     function showToast(event) {
-      event.preventDefault();
-      var toast = document.getElementById("toast");
-      toast.className = "show";
-      setTimeout(() => toast.className = toast.className.replace("show", ""), 3000);
-      event.target.reset();
+        event.preventDefault();
+        var toast = document.getElementById("toast");
+        toast.className = "show";
+        setTimeout(() => toast.className = toast.className.replace("show", ""), 3000);
+        event.target.reset();
     }
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

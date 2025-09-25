@@ -6,7 +6,12 @@
 
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css"
+          integrity="sha512-t7Few9xlddEmgd3oKZQahkNI4dS6l80+eGEzFQiqtyVYdvcSG2D3Iub77R20BdotfRPA9caaRkg1tyaJiPmO0g=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
   <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/doctor_spec_style.css') }}" />
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -83,6 +88,62 @@
       </div>
     </div>
   </div>
+
+<footer class="footer-container">
+    <div class="container">
+        <div class="footer__section col-md-7">
+            <h3 class="fs-3">Health Care Center
+                <img class="footer__img"
+                     src="{{url_for('static', filename='img (1).png')}}"
+                     alt="">
+            </h3>
+            <p class="fs-6">Our platform leverages AI and machine learning to provide instant, personalized health
+                recommendations based on your symptoms. We combine medical expertise, data science, and user-friendly
+                design to empower you to
+                make informed health decisions.</p>
+        </div>
+        <div class="footer__section col-md-2">
+            <h3 class="fs-3">Quick Links</h3>
+            <ul>
+                <a href="/" class="footer__links">
+                    <li>Home</li>
+                </a>
+                <a href="/about" class="footer__links">
+                    <li>About</li>
+                </a>
+                <a href="/contact" class="footer__links">
+                    <li>Contact</li>
+                </a>
+                <a href="/developer" class="footer__links">
+                    <li>Developer</li>
+                </a>
+                <a href="/blog" class="footer__links">
+                    <li>Blog</li>
+                </a>
+            </ul>
+        </div>
+
+        <div class="footer__section col-md-2">
+            <div class="d-flex-column align-items-center">
+                <div class="flex-row d-flex justify-content-between p-2">
+                    <a href="https://github.com/Lucky920487" target="_blank" class="footer__link"><i
+                            class="bi bi-github fs-3"></i></a>
+                    <a href="https://x.com/Lucky98646757" target="_blank" class="footer__link"><i
+                            class="bi bi-twitter-x fs-3"></i></a>
+                </div>
+                <div class="flex-row d-flex justify-content-between p-2">
+                    <a href="https://youtube.com/@lucky_kumari005?si=uTGZ1SU6DnSyX-gt" target="_blank"
+                       class="footer__link"><i class="bi bi-youtube fs-3"></i></a>
+                    <a href="https://www.linkedin.com/in/lucky-kumari-9015782b9?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                       target="_blank" class="footer__link"><i class="bi bi-linkedin fs-3"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer__section footer__copyright text-center">
+        <i class="bi bi-c-circle"></i><span> 2025 Health Care Center. All rights reserved.</span>
+    </div>
+</footer>
 
   <!-- Chart.js Script -->
   <script>
